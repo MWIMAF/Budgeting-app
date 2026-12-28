@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Savings goals</title>
+    <meta name="description" content="Track what you save toward the things you want to buy." />
+    <meta name="theme-color" content="#d8c4a0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d1812" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-title" content="Goals" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="icon" href="icon-180.png" />
+    <link data-trunk rel="css" href="web/style.css" />
+    <link data-trunk rel="copy-file" href="web/manifest.webmanifest" />
+    <link data-trunk rel="copy-file" href="web/sw.js" />
+    <link data-trunk rel="copy-file" href="web/icon-180.png" />
+    <link data-trunk rel="copy-file" href="web/icon-512.png" />
+    <link data-trunk rel="rust" data-wasm-opt="0" />
+  </head>
+  <body>
+    <main id="boot" aria-live="polite"><p>Opening your goals.</p></main>
+    <script>
+      // Inline and before every other script, so it still works when any of those is missing.
+      function bootFailed() {
+        const boot = document.getElementById("boot");
+        if (!boot || boot.querySelector("button")) return;
+        boot.innerHTML = `<h1>The app could not start</h1>
+          <p>Your goals are still on this phone. Check your connection, then try again.</p>
+          <button type="button" class="primary">Try again</button>`;
+        boot.querySelector("button").onclick = () => location.reload();
+      }
+      addEventListener("TrunkApplicationStartupFailed", bootFailed);
+      addEventListener("error", (event) => event.target.tagName === "SCRIPT" && bootFailed(), true);
+    </script>
+    <script data-trunk src="web/glue.js"></script>
+  </body>
+</html>
